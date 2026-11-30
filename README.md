@@ -1,5 +1,11 @@
 # GapSlice
 
+> **Post-study fairness diagnosis (2026-11-30):** the completed contract study
+> is preserved. Use the [corrected baseline and 32-CPU design pilot](docs/FAIRNESS_PILOT.md)
+> and [verification record](docs/FAIRNESS_VERIFICATION.md) for common-reference
+> comparisons, explicit IDM/CBF adaptations and fixed-policy radio counterfactuals.
+> This is a design-only pilot; it does not launch a new full research campaign.
+
 > **Contract framework revision (2026-11-28):** new controller-agnostic
 > qualification, fine confidence-based risk costs, baseline-preserving packing,
 > published controller/scheduler cores and actual SUMO/NR-LDPC software checks.
