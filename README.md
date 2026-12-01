@@ -221,3 +221,13 @@ If you use this code, please cite the paper (see `CITATION.cff`).
 ## License
 
 MIT, see `LICENSE`.
+
+### Fresh reviewer-closure experiments
+
+The separate `contractreview` study preserves all completed scientific sources.
+It adds a 23-dBm reference, isolated power/K/coherence sweeps, published Ploeg CACC
+and a stated MPC reference, fresh splits, paired ablations, traces, noisy SUMO
+cross-model checks and nested-menu/runtime scaling. Full research results are
+pending; the additions do not establish measured validation, full NR or nonlinear
+string stability. See [protocol and HPC commands](docs/REVIEW_CLOSURE.md) and
+[local verification](docs/REVIEW_CLOSURE_VERIFICATION.md).
