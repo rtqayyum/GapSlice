@@ -236,15 +236,19 @@ def report(study,selected,labels):
     summary['research_hpc_execution']='NOT_ESTABLISHED_BY_LOCAL_SMOKE' if cfg['preset']=='smoke' else 'CURRENT_PRESET_ONLY'
     atomic(study/'index.json',index);atomic(study/'runtime_summary.json',runtime)
     atomic(study/'summary.json',summary)
+    from contractreview.reporting import extra_evidence
+    extras=extra_evidence(study,selected,labels,test,joined)
+    contrasts=read(study/'paired_contrasts.json')
     def table(items,keys):return '<table><tr>'+''.join('<th>'+html.escape(k)+'</th>' for k in keys)+'</tr>'+''.join('<tr>'+''.join('<td>'+html.escape(str(r.get(k,'')))+'</td>' for k in keys)+'</tr>' for r in items)+'</table>'
     page='<meta charset="utf-8"><title>Reviewer-closure study</title><style>body{font:15px system-ui;max-width:1250px;margin:40px auto}table{border-collapse:collapse;font-size:11px}td,th{padding:6px;border:1px solid #ccd6df}</style><h1>Fresh reviewer-closure study</h1><p>No favorable outcome is presumed. Calibration, test and diagnostics are separate. 23 dBm is the reference; higher powers are sensitivity conditions. All corrected models are new experiments, never overwritten old results.</p>'
     page+='<p>'+html.escape('; '.join(summary['limitations']))+'</p>'+table(rows,['controller','radio','context','reference','n','target','event','qualified','calibration_risk_upper','test_rate','test_upper','test_risk_confirmation','test_successful_reward','mpc_fallback_fraction'])
     page+='<h2>Paired contrasts</h2>'+table(contrasts,['name','radio','context','target','reference','event','episodes','improved','worsened','mean_successful_reward_difference','reward_difference_interval','holm_adjusted_p'])
     page+='<h2>Paired diagnostics (not fresh primary-test confirmation)</h2>'+table(diagnostic_pairs,['family','changes','event','episodes','improved','worsened','paired_risk_difference','holm_adjusted_p'])
+    page+=extras
     page+='<h2>Figures</h2>'+''.join(f'<p><img src="figures/{p.name}" style="max-width:100%"></p>' for p in sorted((study/'figures').glob('*.png')))
     (study/'report.html').write_text(page)
     # Full source/protocol/traces and task records are retained; compact analysis is separate.
-    for name,paths in [('analysis_bundle.tar.gz',[study/'index.json',study/'runtime_summary.json',study/'protocol.json',study/'inputs.json',study/'selected.json',study/'contracts.json',study/'cell_results.json',study/'paired_contrasts.json',study/'paired_diagnostics.json',study/'diagnostic_summary.json',study/'wave_response.json',study/'allocation_scaling.json',study/'summary.json',study/'native_ploeg.json',study/'report.html',*sorted((study/'figures').glob('*')),*sorted((study/'source').rglob('*'))]),
+    for name,paths in [('analysis_bundle.tar.gz',[study/'strongest_local_choices.json',study/'strongest_local_contrasts.json',study/'external_results.json',study/'external_summary.json',study/'qualification_ablation.json',study/'index.json',study/'runtime_summary.json',study/'protocol.json',study/'inputs.json',study/'selected.json',study/'contracts.json',study/'cell_results.json',study/'paired_contrasts.json',study/'paired_diagnostics.json',study/'diagnostic_summary.json',study/'wave_response.json',study/'allocation_scaling.json',study/'summary.json',study/'native_ploeg.json',study/'report.html',*sorted((study/'figures').glob('*')),*sorted((study/'source').rglob('*'))]),
                        ('evidence_bundle.tar.gz',[*sorted(study.glob('*/manifest.json')),*sorted(study.glob('*/aggregate.json')),*sorted(study.glob('*/results/*'))])]:
       with tarfile.open(study/name,'w:gz') as archive:
         for p in paths:

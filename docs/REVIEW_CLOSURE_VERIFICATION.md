@@ -8,7 +8,7 @@ the assistant; the user executes the documented commands on the cluster.
 
 - `python -m pytest tests/test_reviewstudy.py -q -p no:cacheprovider`: 14 passed.
 - Python compilation and `bash -n` checks for BatchReview and hpc/review/prepare.sh pass.
-- Complete local smoke: `review-smoke-fbeec3a99ddb3171`, status COMPLETED.
+- Complete local smoke: `review-smoke-f69ad318f02975bc`, status COMPLETED.
 - Stages: design 6 tasks; calibration 9; test 9; diagnostics 56; SUMO external 2;
   allocation 1. Total 83 completed task records. Smoke has two episodes per cell
   and a shortened 12-second horizon; it is not contract qualification or validation
@@ -19,6 +19,13 @@ the assistant; the user executes the documented commands on the cluster.
   spacing error approximately 6.24e-13. A 0.3-second communication-delay frequency
   sweep has peak above one; the unfavorable delay response is retained.
 - All 96 archived primary scientific source hashes remain unchanged.
+- Final smoke includes external-outcome tables, calibration-selected strongest-local
+  comparison exports and the explicitly uncertified qualification ablation.
+- A separate 50-second implementation check exercised all four request-relative
+  deadline endpoints, matched initial/leader hashes across local/coded/MPC modes,
+  and noisy-sensing coded-radio SUMO replay. Six primary synthetic episodes and one
+  external episode were used; these are not research performance estimates. Its
+  MPC check used 1,000 QPs, 45 constrained-solver polishes and zero hold fallbacks.
 - Archived coded-AWGN fit points were reused as the explicitly labeled local smoke
   fixture. No new physical channel measurements or NR-stack experiments occurred.
 - The local SUMO test needs a localhost connection. The sandbox-restricted first
