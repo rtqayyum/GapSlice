@@ -8,6 +8,26 @@ from contractreview.campaign import BASE,source
 def read(p):return json.loads(Path(p).read_text())
 def resources(preset):return dict(smoke=(4,4,'shortq'),pilot=(32,32,'shortq'),research=(480,32,'longq'))[preset]
 
+def pilot_source_matches(pilot, current):
+    """Allow launcher-only updates after a completed scientific/runtime pilot."""
+    launcher = 'contractreview/hpc.py'
+    if launcher not in pilot.get('review_files', {}) or launcher not in current.get('review_files', {}):
+        return False
+    def without_launcher(value):
+        return {**value, 'review_files': {
+            name: digest for name, digest in value['review_files'].items()
+            if name != launcher
+        }}
+    return without_launcher(pilot) == without_launcher(current)
+
+
+def queue_allowance(qos, running, cpus):
+    """Check the request itself against QoS and let Slurm queue busy capacity."""
+    _, limit = quota(qos, '', cpus)
+    used = sum(int(line) for line in running.splitlines() if line.strip())
+    return used, limit
+
+
 def check(preset,job=None):
     environment_check(preset)
     command(['bash','-n',str(ROOT/'BatchReview')]);command(['bash','-n',str(ROOT/'hpc/review/prepare.sh')])
@@ -22,22 +42,25 @@ def submit(preset):
     if any(any('|'+p in row for p in ['gs_revfix_','gs_contract_','gs_fairness_','gs_cert_']) for row in live.splitlines()):raise RuntimeError('This project has a queued/active job; inspect it rather than duplicating')
     if (ROOT/'outputs/ojcs/.campaign.guard').exists():raise RuntimeError('Existing project guard must be inspected before submission')
     if preset=='research':
-        pilots=[p for p in (BASE/'studies').glob('review-pilot-*') if (p/'status.json').exists() and read(p/'status.json').get('state')=='COMPLETED' and sha(read(p/'protocol.json')['source'])==sha(source())]
-        if not pilots:raise RuntimeError('A completed infrastructure pilot from this exact source/runtime is required; positive performance is not required')
-    used,limit=quota(command(['sacctmgr','-n','-P','show','qos','where','name=limit','format=Name,MaxTRESPerUser%120']),
+        pilots=[p for p in (BASE/'studies').glob('review-pilot-*') if (p/'status.json').exists() and read(p/'status.json').get('state')=='COMPLETED' and pilot_source_matches(read(p/'protocol.json')['source'],source())]
+        if not pilots:raise RuntimeError('A completed pilot with matching scientific sources/runtime is required; launcher-only changes are allowed')
+    used,limit=queue_allowance(command(['sacctmgr','-n','-P','show','qos','where','name=limit','format=Name,MaxTRESPerUser%120']),
         command(['squeue','-h','--array','-u',getpass.getuser(),'-t','RUNNING,COMPLETING,SUSPENDED','-o','%C']),cpus)
+    if used+cpus>limit:
+        print(f'Currently using {used}/{limit} CPUs; requesting {cpus}. Slurm may keep this job pending until capacity is available.',flush=True)
     fields=dict(x.split('=',1) for x in command(['scontrol','show','partition',queue,'-o']).split() if '=' in x)
     runtime=fields.get('MaxTime')
     if not runtime or runtime in {'INFINITE','UNLIMITED'}:raise RuntimeError('Cannot verify finite partition maximum walltime')
     args=['--job-name=gs_revfix_'+preset,'--partition='+queue,'--qos=limit','--nodes='+str(cpus//pernode),'--ntasks='+str(cpus),'--ntasks-per-node='+str(pernode),
         '--cpus-per-task=1','--distribution=block:block','--mem-per-cpu=4G','--time='+runtime,'--exclude=cn164,cn171','--chdir='+str(ROOT),'--export=ALL,GS_REVIEW_PRESET='+preset]
-    command(['sbatch','--test-only',*args,str(ROOT/'BatchReview')])
+    # A scheduling forecast can reject temporarily unavailable QoS capacity.
+    # The held submission below is the authoritative admission check.
     job=command(['sbatch','--hold','--parsable',*args,str(ROOT/'BatchReview')]).split(';')[0]
     if not job.isdigit():raise RuntimeError('Unexpected sbatch reply; inspect queue before retrying: '+job)
-    receipt=dict(job=job,preset=preset,cpus=cpus,per_node=pernode,nodes=cpus//pernode,partition=queue,time_limit=runtime,memory_per_cpu='4G',source_sha256=sha(source()),utc=utc())
+    receipt=dict(job=job,preset=preset,cpus=cpus,per_node=pernode,nodes=cpus//pernode,partition=queue,time_limit=runtime,memory_per_cpu='4G',source_sha256=sha(source()),running_cpus_at_submission=used,qos_cpu_limit=limit,utc=utc())
     immutable(BASE/'submissions'/f'{job}.json',receipt)
     command(['scontrol','release',job])
-    print(f'Submitted {job}: gs_revfix_{preset}; {cpus} CPUs ({cpus//pernode} nodes x {pernode}), 4G/CPU; {queue} maximum {runtime}; no GPU; user total {used+cpus}/{limit}.')
+    print(f'Submitted {job}: gs_revfix_{preset}; {cpus} CPUs ({cpus//pernode} nodes x {pernode}), 4G/CPU; {queue} maximum {runtime}; no GPU; currently running {used}/{limit} CPUs.')
     print(f'Monitor: {sys.executable} -m contractreview.hpc status --job {job}')
 
 def status(job):
