@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gapslice"
 version = "1.0.0"
-description = "GapSlice: task-oriented 6G network slicing for string-stable truck platooning (reference implementation)"
+description = "GapSlice: outcome contracts for truck platoon admission"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -16,8 +16,8 @@ authors = [
   { name = "Bouziane Brik" },
   { name = "Mohamed Amine Ferrag" },
 ]
-keywords = ["network slicing", "V2X", "truck platooning", "string stability",
-            "Markov jump systems", "control-aware resource allocation", "6G"]
+keywords = ["admission control", "network slicing", "truck platooning",
+            "risk bounds", "resource allocation", "V2X"]
 dependencies = [
   "numpy>=2.0",
   "scipy>=1.11",

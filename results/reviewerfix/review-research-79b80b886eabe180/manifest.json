@@ -28,16 +28,16 @@
     "sha256": "4e5879093614bed7d6ba40bfbadae86a15ffbf96bc034e323d069b1530d0bfd1"
   },
   "reproduce_paper_figures.py": {
-    "bytes": 18865,
-    "sha256": "107cd78ef442d7157bdde17f638bd0aac99f7b14b495720bb6facac5fc98a8b7"
+    "bytes": 17761,
+    "sha256": "dcc461bbe2bcfd5f10e69d87692da246fb61a6d88a0d5fca5f55b11ce8fc2b4e"
   },
   "bundle_verification.json": {
     "bytes": 2605,
     "sha256": "84fa1c3d5b7d991a0a963527828c93cdf87b594f0f128a3ea851b8f918897951"
   },
   "README.md": {
-    "bytes": 3232,
-    "sha256": "9e0567bd1c44ee69bd5b0faacb86533921a69d0f55257a910c2063df9a1b63fd"
+    "bytes": 3334,
+    "sha256": "97cf1e17d460c4cb8b5ef0a374aa963c2972622ea0f857c53f417f329ea85c34"
   },
   "paper_facts.json": {
     "bytes": 35132,

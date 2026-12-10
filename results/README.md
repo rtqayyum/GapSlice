@@ -1,9 +1,11 @@
 # Stored results
 
-These are the exact result files used in the paper. Every figure in
-`figures/` and every table in `tables/` is drawn from them by
-`python -m gapslice figures` and `python -m gapslice tables`. The `.log` files
-are the console output of the runs that produced them.
+The [platoon service contract study](reviewerfix/review-research-79b80b886eabe180/)
+contains the paper's numerical exports, figures and reproduction instructions.
+
+The files below belong to the [archived string-gain study](../docs/ARCHIVED_WORKFLOWS.md#string-gain-study).
+Use `python -m gapslice figures` and `python -m gapslice tables` to draw its
+figures and tables. The `.log` files contain console output for those runs.
 
 | File | Produced by | Content |
 |---|---|---|

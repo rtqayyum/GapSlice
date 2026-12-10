@@ -1,63 +1,63 @@
-# Completed fresh-study results
+# GapSlice study results
 
-Study `review-research-79b80b886eabe180`, analyzed 10 December 2026.
-
-The 480-CPU research job 3134823 completed simulation, calibration, testing,
-diagnostics and external replay. Job 3149191 recovered nine allocation cases on
-32 CPUs, reused 963 committed cases and completed analysis. All 177,564 task
-records, 353,720 indexed files and 124 archived source files passed the local
-integrity audit. All 3,888 allocation witnesses were reconstructed and checked.
+These files support **GapSlice: Outcome Contracts for Truck Platoon Admission**.
+The study tests which controller and radio plans allow trucks to reach a target
+gap by a deadline, then uses the resulting risk bounds in fleet admission.
 
 ## Main findings
 
-- The primary 30-second event qualifies 591 of 664 cells.
-- Union fleet score is 4.050110 seconds versus 4.049217 for qualified local
-  admission, an aggregate increase of 0.022055%. Admission counts are identical.
-- Across 48 case-budget combinations, union admits 12 versus seven locally at
-  15 seconds, and 42 versus 39 at 20 seconds.
-- Several matched radio-input MPC comparisons deteriorate. Noisy SUMO target
-  attainment is weak in some demanding uncertain-sensing cases.
-- Union allocation has p95 wall time 28.227 seconds. Timings include nine recovered
-  cases with a different concurrency/memory request.
+- At the 30-second deadline, 591 of 664 tested configurations met the
+  qualification criteria: 212 local, 190 coded and 189 ideal-delivery
+  configurations. The planner offers the local and coded options.
+- Across 972 workloads, the menu that allows radio and local sensing scored
+  4.050110 seconds of mean fleet benefit. The qualified local menu scored
+  4.049217 seconds. The difference is 0.022055%, and the admission counts match.
+- Across 48 combinations of scenario and risk budget, allowing radio increased
+  admissions from seven to 12 at 15 seconds and from 39 to 42 at 20 seconds.
+- Radio hurt performance in some matched tests of model predictive control.
+  Trucks in some SUMO scenarios with uncertain sensing missed the target.
+- For the allocation method that allows local and radio plans, the 95th
+  percentile of wall time is 28.227 seconds across the workloads.
 
-These are completed synthetic experiments with stated controller adaptations and
-model boundaries. Measured deployment calibration, full NR operation, nonlinear
-string stability and embedded timing remain outside the established evidence.
+The experiments use simulated vehicles, sensors and channels. The SUMO
+comparison checks vehicle dynamics in a separate simulator.
 
-## Files
+## Download and reproduce the figures
 
-`summary.json` is the study's machine-readable completion/results summary.
-`paper_facts.json` contains the recomputed paper metrics and numerical-input hashes.
-The three CSV files provide readable allocation, deadline-admission and matched
-radio-comparison tables. `figures/` contains the vector figures.
-`numerical_results.zip` contains the portable complete numerical exports used by
-the article plots/tables, including calibration/test aggregates, allocation cases,
-contracts, selected cells, paired comparisons, external outcomes and selected
-first stored trajectory arrays. The ZIP passed its CRC check.
-
-To regenerate plots from these exports using Python with NumPy/SciPy/Matplotlib
+Download [numerical_results.zip](numerical_results.zip) and
+[reproduce_paper_figures.py](reproduce_paper_figures.py) to the same directory.
+With NumPy, SciPy and Matplotlib installed, run the following from that directory.
 
 ```bash
 unzip numerical_results.zip
 python reproduce_paper_figures.py
 ```
 
-This writes figures under `source/figures/` and recomputes `paper_facts.json` and an
-HTML assessment. It performs no new simulations. Calibration risk-tail and joint
-Holm adjustment checks run as part of this script.
+The script reads the exported numerical results, recreates ten plots in
+`source/figures/` and writes the main metrics to `paper_facts.json`. It checks
+risk bounds and corrections for multiple comparisons using the stored data.
 
-## Code and provenance
+| File | Contents |
+| --- | --- |
+| [Headline metrics](paper_facts.json) | Paper metrics and hashes of the numerical inputs |
+| [Study summary](summary.json) | Configuration counts and results by deadline |
+| [Allocation CSV](allocation_summary.csv) | Fleet benefit, admission and runtime by method |
+| [Deadline CSV](deadline_admissions.csv) | Admissions across scenarios and risk budgets |
+| [Radio comparison CSV](matched_radio_effects.csv) | Matched comparisons by controller and outcome |
+| [Figures](figures/) | Vector figures from the study |
 
-The frozen research code is revision `6e40bc2`, under `contractreview/`. Recovery
-uses `scripts/resume_review_allocation.py` at revision `9987a68`. The current branch
-also carries later artifact packaging. The stored source fingerprint is the
-scientific identity, independent of later README/results-only commits.
+The ZIP includes calibration and test summaries, contract choices, allocation
+cases, matched comparisons, SUMO outcomes and selected trajectories. The full
+raw simulation archive is stored separately.
 
-The verification JSON files record original archive hashes, checks and recovery
-provenance. The full approximately 1.4-GB raw evidence archive and original 32-MB
-analysis archive remain locally retained and await a permanent public deposit.
-They are not included in this Git folder or in `numerical_results.zip`.
+## Reproduction details
 
-This is an author-review research artifact. It does not state journal acceptance
-or final submission readiness. Confidential reviews and private reviewer-response
-materials are excluded from these public results.
+Study `review-research-79b80b886eabe180` uses
+[`contractreview/`](https://github.com/rtqayyum/GapSlice/tree/6e40bc2/contractreview)
+at commit `6e40bc2`. Job `3134823` used 480 CPUs. Job `3149191` reused 963
+allocation cases and recovered nine on 32 CPUs with
+[`scripts/resume_review_allocation.py`](https://github.com/rtqayyum/GapSlice/blob/9987a68/scripts/resume_review_allocation.py).
+Allocation times include both CPU configurations. The checks cover 177,564 task
+records, 353,720 indexed files, 124 archived source files and 3,888 allocation
+witnesses. See the [file manifest](manifest.json), [archive checks](bundle_verification.json)
+and [allocation checks](allocation_verification.json).
