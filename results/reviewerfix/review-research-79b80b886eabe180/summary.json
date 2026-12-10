@@ -1,0 +1,70 @@
+{
+  "study": "review-research-79b80b886eabe180",
+  "preset": "research",
+  "state": "COMPLETED",
+  "qualified_by_event": {
+    "tracking50": 273,
+    "deadline15": 75,
+    "deadline20": 374,
+    "deadline30": 591,
+    "deadline40": 637
+  },
+  "cell_count": 664,
+  "paired_contrasts": 2040,
+  "scaling": {
+    "instances": 972,
+    "universal_optimality": false,
+    "maximum_total_s": 138.97931764647365,
+    "admission_work_over_10s": 399,
+    "ten_second_scope": "Illustrative planning budget, not a proven worst-case bound"
+  },
+  "limitations": [
+    "Entirely synthetic distributions; no measured channel/sensor/device reliability",
+    "Not a full NR sidelink implementation",
+    "No nonlinear string-stability theorem",
+    "Ploeg native kernel checked; noisy lagged use is an adaptation",
+    "MPC is an explicit reference formulation, not a reproduction of a cited modern systems paper",
+    "Deadline budgets are declared research service requests, not universal literature requirements"
+  ],
+  "runtime": {
+    "design": {
+      "tasks": 4768,
+      "episodes": 152576,
+      "cpu_s": 94158.3440840346,
+      "sum_task_wall_s": 94574.9689107947
+    },
+    "calibration": {
+      "tasks": 84992,
+      "episodes": 2719744,
+      "cpu_s": 1579176.1442739344,
+      "sum_task_wall_s": 1584240.3128390945
+    },
+    "test": {
+      "tasks": 84992,
+      "episodes": 2719744,
+      "cpu_s": 1563355.5797252913,
+      "sum_task_wall_s": 1568413.5882739574
+    },
+    "diagnostics": {
+      "tasks": 624,
+      "episodes": 19968,
+      "cpu_s": 13101.691825203015,
+      "sum_task_wall_s": 13156.535400155932
+    },
+    "external": {
+      "tasks": 1216,
+      "episodes": 1216,
+      "cpu_s": 3995.8189517629953,
+      "sum_task_wall_s": 5939.72948544845
+    },
+    "allocation": {
+      "tasks": 972,
+      "episodes": 0,
+      "cpu_s": 15861.758769582006,
+      "sum_task_wall_s": 15907.123165082186
+    }
+  },
+  "mpc_test_fallbacks": 3028,
+  "mpc_test_qp_calls": 196608000,
+  "research_hpc_execution": "CURRENT_PRESET_ONLY"
+}

@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-10",
+  "all_passed": true,
+  "execution": "Fresh temporary directory; extracted numerical_results.zip and ran reproduce_paper_figures.py with NumPy/SciPy/Matplotlib.",
+  "result_pdf_figures": 10,
+  "fleet_gain_percent": 0.02205529419830545,
+  "scientific_scope": "Recomputed summaries and plots from completed synthetic data; no new HPC run or physical validation."
+}

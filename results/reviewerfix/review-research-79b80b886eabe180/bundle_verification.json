@@ -1,0 +1,86 @@
+{
+  "study": "review-research-79b80b886eabe180",
+  "all_passed": true,
+  "archive_sha256": {
+    "analysis_bundle.tar.gz": "c814b26c624dc113b77ae9ce19b5600187e9723647a8f8077b04064223087728",
+    "evidence_bundle.tar.gz": "52710915ac0dc4a108a0e7f7b5a6dc1251388e091d966d891082ca34cbbce614"
+  },
+  "verified_indexed_files": 353720,
+  "verified_task_records": 177564,
+  "stage_records": {
+    "allocation": 972,
+    "calibration": 84992,
+    "design": 4768,
+    "diagnostics": 624,
+    "external": 1216,
+    "test": 84992
+  },
+  "recomputed_runtime": {
+    "allocation": {
+      "tasks": 972,
+      "episodes": 0,
+      "cpu_s": 15861.758769581995,
+      "sum_task_wall_s": 15907.123165082186
+    },
+    "calibration": {
+      "tasks": 84992,
+      "episodes": 2719744,
+      "cpu_s": 1579176.144273957,
+      "sum_task_wall_s": 1584240.3128390945
+    },
+    "design": {
+      "tasks": 4768,
+      "episodes": 152576,
+      "cpu_s": 94158.3440840348,
+      "sum_task_wall_s": 94574.9689107947
+    },
+    "diagnostics": {
+      "tasks": 624,
+      "episodes": 19968,
+      "cpu_s": 13101.691825202995,
+      "sum_task_wall_s": 13156.535400155932
+    },
+    "external": {
+      "tasks": 1216,
+      "episodes": 1216,
+      "cpu_s": 3995.818951762997,
+      "sum_task_wall_s": 5939.72948544845
+    },
+    "test": {
+      "tasks": 84992,
+      "episodes": 2719744,
+      "cpu_s": 1563355.5797252983,
+      "sum_task_wall_s": 1568413.5882739574
+    }
+  },
+  "source_files_verified": 124,
+  "recomputed_aggregates_match": true,
+  "unindexed_artifacts": [
+    {
+      "path": "calibration/aggregate.json",
+      "bytes": 483332,
+      "sha256": "dc6b928fde5468f55749b86f01d5d9567dbd13e055de208bba208aebef98595b"
+    },
+    {
+      "path": "design/aggregate.json",
+      "bytes": 1714791,
+      "sha256": "25417fedca5a317b16f0333730492cb48a5676dffa11729658b1afbcedeb836e"
+    },
+    {
+      "path": "diagnostics/aggregate.json",
+      "bytes": 53953,
+      "sha256": "7010289bac5d353d37a95c5daf2ce5e8bbdfccafb57727b61f51b6863375754b"
+    },
+    {
+      "path": "test/aggregate.json",
+      "bytes": 483421,
+      "sha256": "c061fa14f93fc4dd13d2e30549e65c6a837339d1cc2875811513b5ac1e7a0d94"
+    },
+    {
+      "path": "allocation/results/.partial-7f4f054c7f5a4d758a3ae9b8b0a98a1f",
+      "bytes": 5018,
+      "sha256": "c9731dd939230ed01ae74db390b0e78e2b6b1b07c17660dee689b1c1d7936220"
+    }
+  ],
+  "scope": "Complete record/raw/trace SHA-256 checks against bundled index, manifest identity, source hashes and aggregate recomputation. This verifies internal consistency, not independent execution or model validity."
+}

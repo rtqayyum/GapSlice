@@ -1,5 +1,15 @@
 # GapSlice
 
+> **Completed fresh research and verified results (10 December 2026)**
+> Code is in [`contractreview/`](contractreview/). The completed study, numerical
+> exports, CSV summaries, figures and reproducibility instructions are in
+> [`results/reviewerfix/review-research-79b80b886eabe180/`](results/reviewerfix/review-research-79b80b886eabe180/).
+> All 177,564 tasks are complete. The primary workload gain over qualified local
+> control is 0.0221%, with additional admissions at tighter deadlines. The results
+> retain MPC degradation, independent-model discrepancy and allocation cost.
+> Full raw archives await a permanent public deposit. The dated entries below
+> document earlier development stages and inherited experiments.
+
 > **Post-study fairness diagnosis (2026-11-30):** the completed contract study
 > is preserved. Use the [corrected baseline and 32-CPU design pilot](docs/FAIRNESS_PILOT.md)
 > and [verification record](docs/FAIRNESS_VERIFICATION.md) for common-reference
@@ -228,6 +238,7 @@ The separate `contractreview` study preserves all completed scientific sources.
 It adds a 23-dBm reference, isolated power/K/coherence sweeps, published Ploeg CACC
 and a stated MPC reference, fresh splits, paired ablations, traces, noisy SUMO
 cross-model checks and nested-menu/runtime scaling. Full research results are
-pending; the additions do not establish measured validation, full NR or nonlinear
-string stability. See [protocol and HPC commands](docs/REVIEW_CLOSURE.md) and
+[completed and exported](results/reviewerfix/review-research-79b80b886eabe180/).
+The evidence remains conditional on the synthetic law; measured validation, full
+NR and nonlinear string stability remain outside its scope. See [protocol and HPC commands](docs/REVIEW_CLOSURE.md) and
 [local verification](docs/REVIEW_CLOSURE_VERIFICATION.md).

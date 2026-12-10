@@ -1,0 +1,1164 @@
+{
+  "study": "review-research-79b80b886eabe180",
+  "bundle_verification": {
+    "study": "review-research-79b80b886eabe180",
+    "all_passed": true,
+    "archive_sha256": {
+      "analysis_bundle.tar.gz": "c814b26c624dc113b77ae9ce19b5600187e9723647a8f8077b04064223087728",
+      "evidence_bundle.tar.gz": "52710915ac0dc4a108a0e7f7b5a6dc1251388e091d966d891082ca34cbbce614"
+    },
+    "verified_indexed_files": 353720,
+    "verified_task_records": 177564,
+    "stage_records": {
+      "allocation": 972,
+      "calibration": 84992,
+      "design": 4768,
+      "diagnostics": 624,
+      "external": 1216,
+      "test": 84992
+    },
+    "recomputed_runtime": {
+      "allocation": {
+        "tasks": 972,
+        "episodes": 0,
+        "cpu_s": 15861.758769581995,
+        "sum_task_wall_s": 15907.123165082186
+      },
+      "calibration": {
+        "tasks": 84992,
+        "episodes": 2719744,
+        "cpu_s": 1579176.144273957,
+        "sum_task_wall_s": 1584240.3128390945
+      },
+      "design": {
+        "tasks": 4768,
+        "episodes": 152576,
+        "cpu_s": 94158.3440840348,
+        "sum_task_wall_s": 94574.9689107947
+      },
+      "diagnostics": {
+        "tasks": 624,
+        "episodes": 19968,
+        "cpu_s": 13101.691825202995,
+        "sum_task_wall_s": 13156.535400155932
+      },
+      "external": {
+        "tasks": 1216,
+        "episodes": 1216,
+        "cpu_s": 3995.818951762997,
+        "sum_task_wall_s": 5939.72948544845
+      },
+      "test": {
+        "tasks": 84992,
+        "episodes": 2719744,
+        "cpu_s": 1563355.5797252983,
+        "sum_task_wall_s": 1568413.5882739574
+      }
+    },
+    "source_files_verified": 124,
+    "recomputed_aggregates_match": true,
+    "unindexed_artifacts": [
+      {
+        "path": "calibration/aggregate.json",
+        "bytes": 483332,
+        "sha256": "dc6b928fde5468f55749b86f01d5d9567dbd13e055de208bba208aebef98595b"
+      },
+      {
+        "path": "design/aggregate.json",
+        "bytes": 1714791,
+        "sha256": "25417fedca5a317b16f0333730492cb48a5676dffa11729658b1afbcedeb836e"
+      },
+      {
+        "path": "diagnostics/aggregate.json",
+        "bytes": 53953,
+        "sha256": "7010289bac5d353d37a95c5daf2ce5e8bbdfccafb57727b61f51b6863375754b"
+      },
+      {
+        "path": "test/aggregate.json",
+        "bytes": 483421,
+        "sha256": "c061fa14f93fc4dd13d2e30549e65c6a837339d1cc2875811513b5ac1e7a0d94"
+      },
+      {
+        "path": "allocation/results/.partial-7f4f054c7f5a4d758a3ae9b8b0a98a1f",
+        "bytes": 5018,
+        "sha256": "c9731dd939230ed01ae74db390b0e78e2b6b1b07c17660dee689b1c1d7936220"
+      }
+    ],
+    "scope": "Complete record/raw/trace SHA-256 checks against bundled index, manifest identity, source hashes and aggregate recomputation. This verifies internal consistency, not independent execution or model validity."
+  },
+  "summary": {
+    "study": "review-research-79b80b886eabe180",
+    "preset": "research",
+    "state": "COMPLETED",
+    "qualified_by_event": {
+      "tracking50": 273,
+      "deadline15": 75,
+      "deadline20": 374,
+      "deadline30": 591,
+      "deadline40": 637
+    },
+    "cell_count": 664,
+    "paired_contrasts": 2040,
+    "scaling": {
+      "instances": 972,
+      "universal_optimality": false,
+      "maximum_total_s": 138.97931764647365,
+      "admission_work_over_10s": 399,
+      "ten_second_scope": "Illustrative planning budget, not a proven worst-case bound"
+    },
+    "limitations": [
+      "Entirely synthetic distributions; no measured channel/sensor/device reliability",
+      "Not a full NR sidelink implementation",
+      "No nonlinear string-stability theorem",
+      "Ploeg native kernel checked; noisy lagged use is an adaptation",
+      "MPC is an explicit reference formulation, not a reproduction of a cited modern systems paper",
+      "Deadline budgets are declared research service requests, not universal literature requirements"
+    ],
+    "runtime": {
+      "design": {
+        "tasks": 4768,
+        "episodes": 152576,
+        "cpu_s": 94158.3440840346,
+        "sum_task_wall_s": 94574.9689107947
+      },
+      "calibration": {
+        "tasks": 84992,
+        "episodes": 2719744,
+        "cpu_s": 1579176.1442739344,
+        "sum_task_wall_s": 1584240.3128390945
+      },
+      "test": {
+        "tasks": 84992,
+        "episodes": 2719744,
+        "cpu_s": 1563355.5797252913,
+        "sum_task_wall_s": 1568413.5882739574
+      },
+      "diagnostics": {
+        "tasks": 624,
+        "episodes": 19968,
+        "cpu_s": 13101.691825203015,
+        "sum_task_wall_s": 13156.535400155932
+      },
+      "external": {
+        "tasks": 1216,
+        "episodes": 1216,
+        "cpu_s": 3995.8189517629953,
+        "sum_task_wall_s": 5939.72948544845
+      },
+      "allocation": {
+        "tasks": 972,
+        "episodes": 0,
+        "cpu_s": 15861.758769582006,
+        "sum_task_wall_s": 15907.123165082186
+      }
+    },
+    "mpc_test_fallbacks": 3028,
+    "mpc_test_qp_calls": 196608000,
+    "research_hpc_execution": "CURRENT_PRESET_ONLY"
+  },
+  "qualification": {
+    "tracking50": {
+      "qualified": 273,
+      "point_label_exceedances": 0,
+      "independent_bound_inconclusive": 116
+    },
+    "deadline15": {
+      "qualified": 75,
+      "point_label_exceedances": 0,
+      "independent_bound_inconclusive": 29
+    },
+    "deadline20": {
+      "qualified": 374,
+      "point_label_exceedances": 0,
+      "independent_bound_inconclusive": 116
+    },
+    "deadline30": {
+      "qualified": 591,
+      "point_label_exceedances": 0,
+      "independent_bound_inconclusive": 97
+    },
+    "deadline40": {
+      "qualified": 637,
+      "point_label_exceedances": 0,
+      "independent_bound_inconclusive": 65
+    }
+  },
+  "deadline_choices": [
+    {
+      "event": "tracking50",
+      "mode": "best_local",
+      "case_budget_combinations": 48,
+      "admitted": 40,
+      "mean_test_reward": 0.294740262656159
+    },
+    {
+      "event": "tracking50",
+      "mode": "best_radio",
+      "case_budget_combinations": 48,
+      "admitted": 35,
+      "mean_test_reward": 0.2505812366458286
+    },
+    {
+      "event": "tracking50",
+      "mode": "union",
+      "case_budget_combinations": 48,
+      "admitted": 40,
+      "mean_test_reward": 0.2960669922273784
+    },
+    {
+      "event": "deadline15",
+      "mode": "best_local",
+      "case_budget_combinations": 48,
+      "admitted": 7,
+      "mean_test_reward": 0.04795598010617261
+    },
+    {
+      "event": "deadline15",
+      "mode": "best_radio",
+      "case_budget_combinations": 48,
+      "admitted": 11,
+      "mean_test_reward": 0.07887664238974683
+    },
+    {
+      "event": "deadline15",
+      "mode": "union",
+      "case_budget_combinations": 48,
+      "admitted": 12,
+      "mean_test_reward": 0.08481726907024234
+    },
+    {
+      "event": "deadline20",
+      "mode": "best_local",
+      "case_budget_combinations": 48,
+      "admitted": 39,
+      "mean_test_reward": 0.290768651156424
+    },
+    {
+      "event": "deadline20",
+      "mode": "best_radio",
+      "case_budget_combinations": 48,
+      "admitted": 42,
+      "mean_test_reward": 0.32138413611843664
+    },
+    {
+      "event": "deadline20",
+      "mode": "union",
+      "case_budget_combinations": 48,
+      "admitted": 42,
+      "mean_test_reward": 0.3233693615682511
+    },
+    {
+      "event": "deadline30",
+      "mode": "best_local",
+      "case_budget_combinations": 48,
+      "admitted": 48,
+      "mean_test_reward": 0.3843085401505733
+    },
+    {
+      "event": "deadline30",
+      "mode": "best_radio",
+      "case_budget_combinations": 48,
+      "admitted": 48,
+      "mean_test_reward": 0.3828189816127446
+    },
+    {
+      "event": "deadline30",
+      "mode": "union",
+      "case_budget_combinations": 48,
+      "admitted": 48,
+      "mean_test_reward": 0.3859533023262632
+    },
+    {
+      "event": "deadline40",
+      "mode": "best_local",
+      "case_budget_combinations": 48,
+      "admitted": 48,
+      "mean_test_reward": 0.3843152659379003
+    },
+    {
+      "event": "deadline40",
+      "mode": "best_radio",
+      "case_budget_combinations": 48,
+      "admitted": 48,
+      "mean_test_reward": 0.3828534341386571
+    },
+    {
+      "event": "deadline40",
+      "mode": "union",
+      "case_budget_combinations": 48,
+      "admitted": 48,
+      "mean_test_reward": 0.38596053411779235
+    }
+  ],
+  "matched_effects": [
+    {
+      "event": "tracking50",
+      "method": "hold",
+      "comparisons": 66,
+      "significant_risk_better": 38,
+      "significant_risk_worse": 17,
+      "mean_reward_difference": 0.01918183138306962
+    },
+    {
+      "event": "tracking50",
+      "method": "fused",
+      "comparisons": 21,
+      "significant_risk_better": 12,
+      "significant_risk_worse": 3,
+      "mean_reward_difference": 0.010358953154925656
+    },
+    {
+      "event": "tracking50",
+      "method": "ccc",
+      "comparisons": 26,
+      "significant_risk_better": 12,
+      "significant_risk_worse": 13,
+      "mean_reward_difference": -0.02793479374774677
+    },
+    {
+      "event": "tracking50",
+      "method": "cbf_separate",
+      "comparisons": 32,
+      "significant_risk_better": 13,
+      "significant_risk_worse": 19,
+      "mean_reward_difference": -0.005346173399605657
+    },
+    {
+      "event": "tracking50",
+      "method": "ploeg",
+      "comparisons": 37,
+      "significant_risk_better": 35,
+      "significant_risk_worse": 1,
+      "mean_reward_difference": 0.10175718602241074
+    },
+    {
+      "event": "tracking50",
+      "method": "mpc",
+      "comparisons": 22,
+      "significant_risk_better": 0,
+      "significant_risk_worse": 22,
+      "mean_reward_difference": -0.19993079800083657
+    },
+    {
+      "event": "deadline15",
+      "method": "hold",
+      "comparisons": 66,
+      "significant_risk_better": 57,
+      "significant_risk_worse": 1,
+      "mean_reward_difference": 0.06972432976265931
+    },
+    {
+      "event": "deadline15",
+      "method": "fused",
+      "comparisons": 21,
+      "significant_risk_better": 21,
+      "significant_risk_worse": 0,
+      "mean_reward_difference": 0.03052810432258779
+    },
+    {
+      "event": "deadline15",
+      "method": "ccc",
+      "comparisons": 26,
+      "significant_risk_better": 13,
+      "significant_risk_worse": 12,
+      "mean_reward_difference": 0.02332744170288937
+    },
+    {
+      "event": "deadline15",
+      "method": "cbf_separate",
+      "comparisons": 32,
+      "significant_risk_better": 16,
+      "significant_risk_worse": 12,
+      "mean_reward_difference": 0.0342446172375961
+    },
+    {
+      "event": "deadline15",
+      "method": "ploeg",
+      "comparisons": 37,
+      "significant_risk_better": 35,
+      "significant_risk_worse": 0,
+      "mean_reward_difference": 0.08389618429141804
+    },
+    {
+      "event": "deadline15",
+      "method": "mpc",
+      "comparisons": 22,
+      "significant_risk_better": 1,
+      "significant_risk_worse": 19,
+      "mean_reward_difference": -0.05595550547889234
+    },
+    {
+      "event": "deadline20",
+      "method": "hold",
+      "comparisons": 66,
+      "significant_risk_better": 32,
+      "significant_risk_worse": 0,
+      "mean_reward_difference": 0.01921660041261832
+    },
+    {
+      "event": "deadline20",
+      "method": "fused",
+      "comparisons": 21,
+      "significant_risk_better": 3,
+      "significant_risk_worse": 0,
+      "mean_reward_difference": 0.01318767058773585
+    },
+    {
+      "event": "deadline20",
+      "method": "ccc",
+      "comparisons": 26,
+      "significant_risk_better": 13,
+      "significant_risk_worse": 8,
+      "mean_reward_difference": 0.018482908541056702
+    },
+    {
+      "event": "deadline20",
+      "method": "cbf_separate",
+      "comparisons": 32,
+      "significant_risk_better": 19,
+      "significant_risk_worse": 12,
+      "mean_reward_difference": 0.053044109003348994
+    },
+    {
+      "event": "deadline20",
+      "method": "ploeg",
+      "comparisons": 37,
+      "significant_risk_better": 28,
+      "significant_risk_worse": 1,
+      "mean_reward_difference": 0.10419494214248505
+    },
+    {
+      "event": "deadline20",
+      "method": "mpc",
+      "comparisons": 22,
+      "significant_risk_better": 1,
+      "significant_risk_worse": 21,
+      "mean_reward_difference": -0.06795508825021725
+    },
+    {
+      "event": "deadline30",
+      "method": "hold",
+      "comparisons": 66,
+      "significant_risk_better": 1,
+      "significant_risk_worse": 0,
+      "mean_reward_difference": -0.0041830670181480884
+    },
+    {
+      "event": "deadline30",
+      "method": "fused",
+      "comparisons": 21,
+      "significant_risk_better": 1,
+      "significant_risk_worse": 0,
+      "mean_reward_difference": 0.007255279185751258
+    },
+    {
+      "event": "deadline30",
+      "method": "ccc",
+      "comparisons": 26,
+      "significant_risk_better": 4,
+      "significant_risk_worse": 4,
+      "mean_reward_difference": -0.0010966533151334818
+    },
+    {
+      "event": "deadline30",
+      "method": "cbf_separate",
+      "comparisons": 32,
+      "significant_risk_better": 22,
+      "significant_risk_worse": 4,
+      "mean_reward_difference": 0.07997404602598815
+    },
+    {
+      "event": "deadline30",
+      "method": "ploeg",
+      "comparisons": 37,
+      "significant_risk_better": 10,
+      "significant_risk_worse": 8,
+      "mean_reward_difference": 0.009717876908218466
+    },
+    {
+      "event": "deadline30",
+      "method": "mpc",
+      "comparisons": 22,
+      "significant_risk_better": 0,
+      "significant_risk_worse": 10,
+      "mean_reward_difference": -0.031552966738177986
+    },
+    {
+      "event": "deadline40",
+      "method": "hold",
+      "comparisons": 66,
+      "significant_risk_better": 0,
+      "significant_risk_worse": 0,
+      "mean_reward_difference": -0.004348152352091736
+    },
+    {
+      "event": "deadline40",
+      "method": "fused",
+      "comparisons": 21,
+      "significant_risk_better": 1,
+      "significant_risk_worse": 0,
+      "mean_reward_difference": 0.0068407626655166065
+    },
+    {
+      "event": "deadline40",
+      "method": "ccc",
+      "comparisons": 26,
+      "significant_risk_better": 0,
+      "significant_risk_worse": 0,
+      "mean_reward_difference": -0.012575553038253116
+    },
+    {
+      "event": "deadline40",
+      "method": "cbf_separate",
+      "comparisons": 32,
+      "significant_risk_better": 22,
+      "significant_risk_worse": 1,
+      "mean_reward_difference": 0.07704987660453091
+    },
+    {
+      "event": "deadline40",
+      "method": "ploeg",
+      "comparisons": 37,
+      "significant_risk_better": 1,
+      "significant_risk_worse": 11,
+      "mean_reward_difference": -0.0007622725292985861
+    },
+    {
+      "event": "deadline40",
+      "method": "mpc",
+      "comparisons": 22,
+      "significant_risk_better": 0,
+      "significant_risk_worse": 1,
+      "mean_reward_difference": -0.021072596067804508
+    }
+  ],
+  "allocation_methods": [
+    {
+      "method": "no_radio",
+      "instances": 972,
+      "mean_admitted": 8.11111111111111,
+      "mean_score": 4.049217366966203,
+      "median_wall_s": 0.06574301980435848,
+      "p95_wall_s": 0.9509441835805769,
+      "maximum_wall_s": 4.219788059592247,
+      "over_10s": 0,
+      "min_bound_ratio": 0.863099667036626
+    },
+    {
+      "method": "greedy",
+      "instances": 972,
+      "mean_admitted": 8.11111111111111,
+      "mean_score": 4.049217366966203,
+      "median_wall_s": 0.7644518483430147,
+      "p95_wall_s": 7.6771015038713815,
+      "maximum_wall_s": 15.289571065455675,
+      "over_10s": 18,
+      "min_bound_ratio": 0.8622248515667432
+    },
+    {
+      "method": "union",
+      "instances": 972,
+      "mean_admitted": 8.11111111111111,
+      "mean_score": 4.050110433769215,
+      "median_wall_s": 3.4056328032165766,
+      "p95_wall_s": 28.2267187166959,
+      "maximum_wall_s": 60.2099875472486,
+      "over_10s": 186,
+      "min_bound_ratio": 0.863099667036626
+    },
+    {
+      "method": "uncertified_point_ablation",
+      "instances": 972,
+      "mean_admitted": 84.0,
+      "mean_score": 41.6005383321909,
+      "median_wall_s": 3.2353416457772255,
+      "p95_wall_s": 27.491644070669995,
+      "maximum_wall_s": 57.83435655385256,
+      "over_10s": 184,
+      "min_bound_ratio": 0.9955659656797552
+    }
+  ],
+  "sensitivity": [],
+  "sumo": [
+    {
+      "backend": "SUMO_CACC",
+      "radio": "native CACC ideal cooperation",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.4884471350477352,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "SUMO_CACC",
+      "radio": "native CACC ideal cooperation",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.25301368453474976,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "SUMO_IDM_equilibrium",
+      "radio": "native local sensing",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.4906675926307379,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "SUMO_IDM_equilibrium",
+      "radio": "native local sensing",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.2494513728249242,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "hold",
+      "radio": "absent",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.495630607460103,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "hold",
+      "radio": "absent",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.26061140501813407,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "hold",
+      "radio": "absent",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 2,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.26061140501813407,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "hold",
+      "radio": "absent",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 0.46875,
+      "mean_realized_headway_reduction": 0.44162605662201737,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "hold",
+      "radio": "absent",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.26033363600645454,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "hold",
+      "radio": "absent",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 2,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.26033363600645454,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "hold",
+      "radio": "coded_lookup",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.4949153081759822,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "hold",
+      "radio": "coded_lookup",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.25754129231457246,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "hold",
+      "radio": "coded_lookup",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 2,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.25754129231457246,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "hold",
+      "radio": "coded_lookup",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 0.46875,
+      "mean_realized_headway_reduction": 0.44185931237030596,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "hold",
+      "radio": "coded_lookup",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.25706602883749186,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "hold",
+      "radio": "coded_lookup",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 2,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.25706602883749186,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "mpc",
+      "radio": "absent",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.4959324513341946,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "mpc",
+      "radio": "absent",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.2567186601972302,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "mpc",
+      "radio": "absent",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 0,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 0.4375,
+      "mean_realized_headway_reduction": 0.44062241648463646,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "mpc",
+      "radio": "absent",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 0.4375,
+      "mean_realized_headway_reduction": 0.44147035617115526,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "mpc",
+      "radio": "absent",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 0,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.2515644204411353,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "mpc",
+      "radio": "coded_lookup",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.4897758157230044,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "mpc",
+      "radio": "coded_lookup",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.25338316887179557,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "mpc",
+      "radio": "coded_lookup",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 0,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 0.46875,
+      "mean_realized_headway_reduction": 0.4210153248608697,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "mpc",
+      "radio": "coded_lookup",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 1,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 0.4375,
+      "mean_realized_headway_reduction": 0.43248731961710174,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "mpc",
+      "radio": "coded_lookup",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 0,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.24235255868736283,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "ploeg",
+      "radio": "absent",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 0.96875,
+      "mean_realized_headway_reduction": 0.48338895413421945,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "ploeg",
+      "radio": "absent",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.2569603993420936,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "ploeg",
+      "radio": "absent",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 0.34375,
+      "mean_realized_headway_reduction": 0.4221636582210382,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "ploeg",
+      "radio": "absent",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.25673747133687275,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "ploeg",
+      "radio": "coded_lookup",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 0.96875,
+      "mean_realized_headway_reduction": 0.48343592445016054,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "ploeg",
+      "radio": "coded_lookup",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.25633815605490273,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "ploeg",
+      "radio": "coded_lookup",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 0.34375,
+      "mean_realized_headway_reduction": 0.4222202900421367,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "ploeg",
+      "radio": "coded_lookup",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.2560648135710628,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "radar",
+      "radio": "absent",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.49486694533478803,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "radar",
+      "radio": "absent",
+      "context": "nominal",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.25757944444003755,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "radar",
+      "radio": "absent",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 0.9,
+      "tune": 3,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 0.46875,
+      "mean_realized_headway_reduction": 0.4407559927375676,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    },
+    {
+      "backend": "radar",
+      "radio": "absent",
+      "context": "sensor_uncertain",
+      "reference": "prescribed",
+      "target": 1.2,
+      "tune": 2,
+      "episodes": 32,
+      "clearance_failures": 0,
+      "collisions": 0,
+      "attainment": 1.0,
+      "mean_realized_headway_reduction": 0.2567258845394653,
+      "scope": "Noisy custom backend or separate native anchor; no transferred certificate"
+    }
+  ],
+  "fleet_gain_percent": 0.02205529419830545,
+  "fleet_workload_wins": 78,
+  "fleet_workload_ties": 894,
+  "menus": [
+    {
+      "menu": "coarse",
+      "mean_score": 4.050165142110418,
+      "median_wall_s": 2.0122810937464237
+    },
+    {
+      "menu": "medium",
+      "mean_score": 4.050165142110418,
+      "median_wall_s": 3.4482055455446243
+    },
+    {
+      "menu": "fine",
+      "mean_score": 4.050001017086809,
+      "median_wall_s": 5.620815888047218
+    }
+  ],
+  "no_shield": {
+    "episodes": 1536,
+    "clearance_failures": 597
+  },
+  "shielded_test_clearance_failures": 0,
+  "mpc_fallback_percent": 0.0015401204427083334,
+  "source_hashes": {
+    "allocation_scaling.json": "f513fe713ca091a27d16ff7aacf6b722c0eb5f52de7ed62f071e614019af67d0",
+    "bundle_verification.json": "84fa1c3d5b7d991a0a963527828c93cdf87b594f0f128a3ea851b8f918897951",
+    "calibration_aggregate.json": "dc6b928fde5468f55749b86f01d5d9567dbd13e055de208bba208aebef98595b",
+    "cell_results.json": "08c0acaa6776a60fe271793420fc3fcc6f740e8e9fbc1e9f3ea90fe547530336",
+    "contracts.json": "6c8023f8f544ada815c824ad1054cfce288f9e07ac3ed3cab432676b2eccd6b9",
+    "diagnostic_summary.json": "c7f70e245013399fbaf083924f81d55dbf3b4b0b48a5b6859be739a33fef32c8",
+    "external_results.json": "56e00e6c4ac291fd4041bdee8e24cc4cebb7e3d2a1023abfe29b4596af6d474b",
+    "external_summary.json": "c673eb02604617f567afb6e5b1c775a484debacb52075c28f7841f57fa6440df",
+    "native_ploeg.json": "d8520a5d68760f053dc55e2ffa4bece1f6efb6356abc9b970723d58789e4adc2",
+    "paired_contrasts.json": "317719277363b9855bfd4d3df2eecc9269d30887497822c149d9d2938b07a51f",
+    "paired_diagnostics.json": "f73869adf69e956cf08b2a8ece505e6d6bc63114e6228ed07b01ce890c9a99f1",
+    "protocol.json": "43ace301f531a1259a9bc81ead0000e95eb97251d71456708eb5b885a65f9df6",
+    "qualification_ablation.json": "66362c1faa18f2355dc30718bb897378aa830158f30adad81533c259b5bcf33d",
+    "selected.json": "992774c68ebf20334fb09efecb652d5179c6ff1a08e23871005082c2ff4211ff",
+    "strongest_local_choices.json": "4e5879093614bed7d6ba40bfbadae86a15ffbf96bc034e323d069b1530d0bfd1",
+    "strongest_local_contrasts.json": "f17864aeba541fae852404804fdd212cc7531d75d93cedace273ebec958c73ee",
+    "summary.json": "19790f795fffa853db7d2807726ebbfd1ca758b28ffcdde94bab936fe2ad79de",
+    "test_aggregate.json": "c061fa14f93fc4dd13d2e30549e65c6a837339d1cc2875811513b5ac1e7a0d94",
+    "trace_selection.json": "8abbd5cb46a942eedeb43a44c1f68cf6ab5fa56dad6e939060f42c59bf2aadcd",
+    "wave_response.json": "52bc250f150f0814c45a7d88135184ccb1a4e1263f3d0b7e01c8dbc702894c26"
+  }
+}

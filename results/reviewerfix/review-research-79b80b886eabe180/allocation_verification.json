@@ -1,0 +1,17 @@
+{
+  "all_passed": true,
+  "verified_witnesses": 3888,
+  "by_method": {
+    "no_radio": 972,
+    "greedy": 972,
+    "union": 972,
+    "uncertified_point_ablation": 972
+  },
+  "union_selected_radio_counts": {
+    "absent": 7568,
+    "coded_lookup": 316
+  },
+  "union_columns_min": 205,
+  "union_columns_max": 117760,
+  "scope": "Reconstruction from frozen contract identities and repeat of separate witness checker including resource geometry and budget arithmetic; independent of MILP search, shared checker implementation."
+}

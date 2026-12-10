@@ -1,0 +1,12 @@
+{
+  "source": "Ploeg et al. ITSC 2011 Eq.(8),(17); DOI 10.1109/ITSC.2011.6082981",
+  "ideal_frequency_identity_residual": 4.442551972871225e-16,
+  "sampled_frequency_maxima": {
+    "0.0": 0.9999999999755002,
+    "0.15": 0.9999999999755002,
+    "0.3": 1.0511552847558927
+  },
+  "native_max_spacing_error_m": 6.235012506294879e-13,
+  "native_ode_finite": true,
+  "scope": "Equation/ideal-frequency check; no reproduction of measured delays, road tests or guarantee transfer to lag-varying shielded replay"
+}
